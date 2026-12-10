@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Listing Extractor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <main class="container">
+        <header class="header">
+            <div class="logo">SL<span>E.</span></div>
+            <div class="tag">AI POWERED EXTRACTION</div>
+        </header>
+
+        <section class="hero">
+            <p class="eyebrow">INTELLIGENCE FOR INDUSTRIAL MARKETPLACES</p>
+            <h1>Turn raw listings into<br><span>structured data.</span></h1>
+            <p class="subtitle">
+                Extract machinery details, normalize prices and identify
+                missing information using AI.
+            </p>
+        </section>
+
+        <section class="workspace">
+            <label for="listingText">PASTE YOUR LISTING</label>
+
+            <textarea
+                id="listingText"
+                placeholder="Example: Used 2019 Tata 50-Ton Hydraulic Press in Ludhiana, good condition, price 12.5 Lakhs"
+            ></textarea>
+
+            <div class="input-footer">
+                <span>Minimum 10 characters</span>
+                <button id="analyzeBtn" onclick="analyzeListing()">
+                    Analyze Listing <span>→</span>
+                </button>
+            </div>
+
+            <p id="errorMessage" class="error"></p>
+        </section>
+
+        <section id="resultSection" class="result-section hidden">
+            <div class="result-heading">
+                <div>
+                    <p class="eyebrow">ANALYSIS COMPLETE</p>
+                    <h2>Extracted JSON</h2>
+                </div>
+                <span class="status">SUCCESS</span>
+            </div>
+
+            <pre id="resultOutput"></pre>
+        </section>
+
+        <footer>
+            <span>SMART LISTING EXTRACTOR</span>
+            <span>POWERED BY GEMINI AI</span>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
